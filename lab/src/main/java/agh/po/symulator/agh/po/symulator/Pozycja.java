@@ -16,5 +16,33 @@ public abstract class Pozycja {
     public static void main(Double[] args) {
         Pozycja pozycja = new Pozycja();
     }
+    public void przemiesc(double dt, double v, Pozycja cel) {
+        if (cel == null) {
+            return;
+        }
+
+        double odleglosc = Math.sqrt(Math.pow(cel.x - this.x, 2) +
+                Math.pow(cel.y - this.y, 2));
+
+        if (odleglosc > 0) {
+            if (v * dt >= odleglosc) {
+                this.x = cel.x;
+                this.y = cel.y;
+            } else {
+                double dx = v * dt * (cel.x - this.x) / odleglosc;
+                double dy = v * dt * (cel.y - this.y) / odleglosc;
+                this.x += dx;
+                this.y += dy;
+
+        }
+public String getPozycja() {
+                return "(" + this.x + "," + this.y + ")";
+            }
+
+
+    }
+}
+
+
 
 }
