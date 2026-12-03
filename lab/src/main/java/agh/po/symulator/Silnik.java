@@ -9,25 +9,28 @@ public class Silnik extends Komponent {
         this.obroty = 0;
     }
     public void uruchom() {
+
         this.obroty = 800;
     }
     public void zatrzymaj() {
         this.obroty = 0;
     }
-    public void zwiększObroty() {
-        if (obroty > 0 && obroty + 500 <= maxObroty) {
-            obroty += 500;
+    public void zwiekszObroty() {
+        if (obroty > 0 && obroty + 100 <= maxObroty) {
+            obroty += 100;
         }
     }
     public void zmniejszObroty() {
-        if (obroty - 500 >= 800) {
-            obroty -= 500;
+        if (obroty - 100 >= 800) {
+            obroty -= 100;
         }
     }
     public int getObroty() {
+
         return obroty;
     }
     public int getMaxObroty() {
+
         return maxObroty;
     }
 }

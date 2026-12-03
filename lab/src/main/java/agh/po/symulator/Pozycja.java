@@ -1,21 +1,23 @@
 package agh.po.symulator;
 
-public abstract class Pozycja {
-    private Double x;
-    private Double y;
-    public Pozycja(Double x, Double y);
-    this(0, 0);
-    public Pozycja(Double x, Double y)
-    {
+public class Pozycja {
+    private double x;
+    private double y;
+
+    public Pozycja() {
+        this(0, 0);
+    }
+
+    public Pozycja(double x, double y) {
         this.x = x;
         this.y = y;
     }
-    public void() {
-        System.out.println("Pozycja samochodu to (" + x + ", " + y + ")");
+
+    public void aktualizujPozycje(double deltaX, double deltaY) {
+        this.x += deltaX;
+        this.y += deltaY;
     }
-    public static void main(Double[] args) {
-        Pozycja pozycja = new Pozycja();
-    }
+
     public void przemiesc(double dt, double v, Pozycja cel) {
         if (cel == null) {
             return;
@@ -33,16 +35,23 @@ public abstract class Pozycja {
                 double dy = v * dt * (cel.y - this.y) / odleglosc;
                 this.x += dx;
                 this.y += dy;
-
-        }
-public String getPozycja() {
-                return "(" + this.x + "," + this.y + ")";
             }
-
-
+        }
     }
-}
 
+    public String getPozycja() {
+        return "(" + this.x + ", " + this.y + ")";
+    }
 
+    public void wyswietlPozycje() {
+        System.out.println("Pozycja samochodu to " + getPozycja());
+    }
 
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
+    }
 }
