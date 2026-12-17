@@ -8,7 +8,7 @@ public class SkrzyniaBiegowTest {
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("ZF", "8HP", 5, sprzeglo);
 
         sprzeglo.wcisnij();
-        skrzynia.zwiększBieg();
+        skrzynia.zwiekszBieg();
         assertEquals(1, skrzynia.getAktBieg());
 
         skrzynia.zmniejszBieg();
@@ -21,9 +21,9 @@ public class SkrzyniaBiegowTest {
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("ZF", "8HP", 2, sprzeglo);
 
         sprzeglo.wcisnij();
-        skrzynia.zwiększBieg();
-        skrzynia.zwiększBieg();
-        skrzynia.zwiększBieg();
+        skrzynia.zwiekszBieg();
+        skrzynia.zwiekszBieg();
+        skrzynia.zwiekszBieg();
         assertEquals(2, skrzynia.getAktBieg());
 
         skrzynia.zmniejszBieg();
